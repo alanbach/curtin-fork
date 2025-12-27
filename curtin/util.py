@@ -1401,7 +1401,13 @@ def load_shell_content(content, add_empty=False, empty_val=None):
 
     data = {}
     for line in shlex_split(content):
-        key, value = line.split("=", 1)
+        # Ignore comments and non-assignments
+        if not line or line.strip().startswith('#'):
+            continue
+        try:
+            key, value = line.split("=", 1)
+        except ValueError:
+            continue
         if not value:
             value = empty_val
         if add_empty or value:
